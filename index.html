@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTC LIVE — 세계 표준시</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 배경 오로라 효과 -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="live-badge">
+        <span class="pulse-dot"></span>
+        <span>COORDINATED UNIVERSAL TIME</span>
+      </div>
+      <span class="offset-tag">UTC ±00:00</span>
+    </header>
+
+    <!-- 메인 디지털 시계 -->
+    <section class="clock-hero">
+      <div class="time-wrapper">
+        <span id="utc-clock" class="utc-time">00:00:00</span>
+        <span id="utc-ms" class="utc-ms">.000</span>
+      </div>
+      <p id="utc-date" class="utc-date">0000. 00. 00 (요일)</p>
+    </section>
+
+    <!-- UTC 하루 진행률 바 -->
+    <section class="progress-section">
+      <div class="progress-header">
+        <span>UTC 하루 경과율</span>
+        <span id="day-percent">0.0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="day-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- 상세 정보 카드 그리드 -->
+    <section class="grid-cards">
+      <div class="card">
+        <span class="card-label">한국 표준시 (KST, +09:00)</span>
+        <span id="kst-time" class="card-value">-</span>
+      </div>
+
+      <div class="card clickable" data-copy="unix" title="클릭하여 복사">
+        <div class="card-top">
+          <span class="card-label">Unix Timestamp</span>
+          <span class="copy-hint">클릭 복사</span>
+        </div>
+        <span id="unix-time" class="card-value">-</span>
+      </div>
+
+      <div class="card full-width clickable" data-copy="iso" title="클릭하여 복사">
+        <div class="card-top">
+          <span class="card-label">ISO 8601 표준 포맷</span>
+          <span class="copy-hint">클릭 복사</span>
+        </div>
+        <span id="iso-time" class="card-value">-</span>
+      </div>
+    </section>
+
+    <button id="copy-btn" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span id="copy-btn-text">ISO 8601 전체 시각 복사</span>
+    </button>
+  </main>
+
+  <!-- 복사 완료 토스트 알림 -->
+  <div id="toast" class="toast">클립보드에 복사되었습니다</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
